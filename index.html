@@ -1,0 +1,185 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  .page{font-family:'DM Sans',sans-serif;color:var(--color-text-primary);padding:2rem 1.5rem 3rem}
+  .header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:2rem;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:1.5rem}
+  .logo-area{display:flex;flex-direction:column;gap:4px}
+  .fi-badge{font-size:11px;font-weight:600;letter-spacing:0.08em;color:#E85D26;text-transform:uppercase}
+  .page-title{font-family:'Libre Baskerville',serif;font-size:22px;font-weight:700;line-height:1.25;color:var(--color-text-primary)}
+  .page-title span{color:#E85D26}
+  .header-meta{font-size:12px;color:var(--color-text-tertiary);text-align:right;line-height:1.5;padding-top:4px}
+  .section-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:1rem}
+  .pitch-block{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:2rem;border:0.5px solid var(--color-border-tertiary)}
+  .pitch-line{font-size:17px;font-weight:500;line-height:1.5;color:var(--color-text-primary)}
+  .pitch-sub{font-size:13px;color:var(--color-text-secondary);margin-top:6px}
+  .reasons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:2rem}
+  .reason-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+  .reason-icon{width:32px;height:32px;border-radius:var(--border-radius-md);background:#FFF1EB;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .reason-icon svg{width:16px;height:16px}
+  .reason-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+  .reason-body{font-size:12px;color:var(--color-text-secondary);line-height:1.55}
+  .talk-track{margin-bottom:2rem}
+  .talk-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:10px}
+  .talk-q{font-size:13px;color:#E85D26;font-weight:500;margin-bottom:6px}
+  .talk-a{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+  .partners-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:2rem}
+  .partner-card{border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);overflow:hidden;background:var(--color-background-primary)}
+  .partner-header{padding:1rem 1.25rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+  .partner-name{font-size:15px;font-weight:500}
+  .partner-tag{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+  .partner-body{padding:1rem 1.25rem}
+  .partner-feature{font-size:12px;color:var(--color-text-secondary);padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+  .partner-feature:last-child{border-bottom:none;padding-bottom:0}
+  .dot{width:5px;height:5px;border-radius:50%;background:#E85D26;flex-shrink:0;margin-top:5px}
+  .partner-cta{display:block;text-align:center;padding:10px;font-size:13px;font-weight:500;border:none;border-top:0.5px solid var(--color-border-tertiary);cursor:pointer;background:transparent;color:#E85D26;width:100%;text-decoration:none}
+  .partner-cta:hover{background:var(--color-background-secondary)}
+  .hdfc-dot{background:#004B87}
+  .axis-dot{background:#9C1A20}
+  .hdfc-name{color:#004B87}
+  .axis-name{color:#9C1A20}
+  .objection-block{margin-bottom:2rem}
+  .obj-row{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:flex-start}
+  .obj-row:last-child{border-bottom:none}
+  .obj-label{font-size:11px;font-weight:600;color:#E85D26;min-width:80px;padding-top:1px;text-transform:uppercase;letter-spacing:0.05em}
+  .obj-text{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+  .checklist{margin-bottom:2rem}
+  .check-item{display:flex;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:flex-start;font-size:13px;color:var(--color-text-secondary)}
+  .check-item:last-child{border-bottom:none}
+  .check-box{width:16px;height:16px;border-radius:4px;background:#FFF1EB;border:0.5px solid #E85D26;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center}
+  .check-box svg{width:10px;height:10px}
+  .divider{height:0.5px;background:var(--color-border-tertiary);margin:1.5rem 0}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:2rem}
+  .stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;text-align:center}
+  .stat-num{font-size:22px;font-weight:500;color:#E85D26}
+  .stat-desc{font-size:11px;color:var(--color-text-secondary);margin-top:4px;line-height:1.4}
+</style>
+
+<div class="page">
+  <div class="header">
+    <div class="logo-area">
+      <div class="fi-badge">FundsIndia · Advisor Hub</div>
+      <div class="page-title">Sell <span>Term Insurance</span>.<br>Protect Every Client.</div>
+    </div>
+    <div class="header-meta">Partners: HDFC Life · Axis Max Life<br>Updated: Apr 2026</div>
+  </div>
+
+  <div class="section-label">Why term plans — now</div>
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-num">97%</div><div class="stat-desc">Indian families have no adequate life cover</div></div>
+    <div class="stat-card"><div class="stat-num">15×</div><div class="stat-desc">Recommended cover-to-income ratio for breadwinners</div></div>
+    <div class="stat-card"><div class="stat-num">₹1Cr</div><div class="stat-desc">Cover costs under ₹700/month for a 30-yr-old non-smoker</div></div>
+  </div>
+
+  <div class="section-label">Advisor pitch — explain to your client</div>
+  <div class="pitch-block">
+    <div class="pitch-line">"A term plan is the one financial product that costs the least and protects the most — it replaces your income for your family if you're not there."</div>
+    <div class="pitch-sub">Use this as your opening line. Then walk through the reasons below.</div>
+  </div>
+
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <div class="reason-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="12" height="6" rx="1" stroke="#E85D26" stroke-width="1.2"/><path d="M5 8V5a3 3 0 016 0v3" stroke="#E85D26" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="reason-title">Pure protection, no fluff</div>
+      <div class="reason-body">Pays a lump sum to the family if the policyholder dies during the term. No investment component — 100% of premium buys cover. That's why it's the cheapest form of life insurance.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2L9.6 6H14L10.7 8.5L12 13L8 10.5L4 13L5.3 8.5L2 6H6.4L8 2Z" stroke="#E85D26" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+      <div class="reason-title">Large cover at low cost</div>
+      <div class="reason-body">₹1 crore cover for a healthy 30-year-old costs roughly ₹600–₹900 per month. No other instrument gives this level of family security at this price point.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="#E85D26" stroke-width="1.2"/><path d="M8 5v3.5l2.5 1.5" stroke="#E85D26" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="reason-title">Buy young, pay less forever</div>
+      <div class="reason-body">Premiums are locked at purchase age. A 28-year-old pays significantly less than a 38-year-old for the same cover — for the entire 30-year policy term. Every year of delay costs money.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V7M8 13V3M13 13V9" stroke="#E85D26" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="reason-title">Income replacement, not savings</div>
+      <div class="reason-body">If a client earns ₹12L/year, their family needs ₹1.5–1.8Cr to maintain lifestyle without income. MFs can't do this job — only a term plan can replace 15 years of earnings instantly.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h12M8 2l4 6-4 6" stroke="#E85D26" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="reason-title">Loan & liability protection</div>
+      <div class="reason-body">Home loans, car loans, and business debt don't disappear. A term plan ensures family doesn't inherit debt. Especially critical for clients with active EMIs above ₹50,000/month.</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M4 4h8v8H4z" stroke="#E85D26" stroke-width="1.2" rx="1"/><path d="M4 8h8M8 4v8" stroke="#E85D26" stroke-width="1"/></svg></div>
+      <div class="reason-title">80C + 10(10D) tax benefit</div>
+      <div class="reason-body">Premium paid is deductible under Section 80C (up to ₹1.5L). The claim payout is fully tax-free under Section 10(10D). It's protection plus tax efficiency.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-label">Handle objections — quick rebuttals</div>
+  <div class="objection-block">
+    <div class="obj-row">
+      <div class="obj-label">Objection</div>
+      <div class="obj-text" style="font-weight:500;color:var(--color-text-primary)">"I already have a policy from my company."</div>
+    </div>
+    <div class="obj-row">
+      <div class="obj-label">You say</div>
+      <div class="obj-text">"Company policies are 1x or 2x salary — that's ₹10–15L. But your family needs 15x salary to truly replace your income. And if you leave the job, you lose the cover entirely. You need your own policy."</div>
+    </div>
+    <div class="obj-row">
+      <div class="obj-label">Objection</div>
+      <div class="obj-text" style="font-weight:500;color:var(--color-text-primary)">"What's the point if I don't get money back?"</div>
+    </div>
+    <div class="obj-row">
+      <div class="obj-label">You say</div>
+      <div class="obj-text">"You don't want 'money back' — you want your family protected. Think of it like car insurance: you hope you never use it, but you absolutely need it. A return-of-premium plan exists if that's important to you, but the math rarely works in the client's favour."</div>
+    </div>
+    <div class="obj-row">
+      <div class="obj-label">Objection</div>
+      <div class="obj-text" style="font-weight:500;color:var(--color-text-primary)">"I'll think about it / buy it next year."</div>
+    </div>
+    <div class="obj-row">
+      <div class="obj-label">You say</div>
+      <div class="obj-text">"Every year of delay means higher premiums — permanently. A 30-year-old pays ₹300–₹400 less per month than a 35-year-old for the same cover. That compounds over 30 years. The right time is now."</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-label">Partner portals — direct access</div>
+  <div class="partners-grid">
+    <div class="partner-card">
+      <div class="partner-header">
+        <div class="partner-name hdfc-name">HDFC Life</div>
+        <div class="partner-tag">Click2Protect / Digital Alliance</div>
+      </div>
+      <div class="partner-body">
+        <div class="partner-feature"><div class="dot hdfc-dot"></div>FundsIndia digital alliance portal — direct link</div>
+        <div class="partner-feature"><div class="dot hdfc-dot"></div>Term plans: Click2Protect Super, Life Protect</div>
+        <div class="partner-feature"><div class="dot hdfc-dot"></div>Online premium quote + instant application</div>
+        <div class="partner-feature"><div class="dot hdfc-dot"></div>Medical underwriting for covers above ₹1Cr</div>
+      </div>
+      <a class="partner-cta" href="https://www.hdfclife.com/digital-alliance?partner=fundsindia" target="_blank">Open HDFC Life Portal →</a>
+    </div>
+    <div class="partner-card">
+      <div class="partner-header">
+        <div class="partner-name axis-name">Axis Max Life</div>
+        <div class="partner-tag">Smart Term Plan Plus</div>
+      </div>
+      <div class="partner-body">
+        <div class="partner-feature"><div class="dot axis-dot"></div>FundsIndia UTM-tracked premium calculator</div>
+        <div class="partner-feature"><div class="dot axis-dot"></div>Smart Term Plan Plus — wide rider options</div>
+        <div class="partner-feature"><div class="dot axis-dot"></div>Instant quote with cover customisation</div>
+        <div class="partner-feature"><div class="dot axis-dot"></div>99.51% claim settlement ratio (FY24)</div>
+      </div>
+      <a class="partner-cta" href="https://www.axismaxlife.com/term-insurance-plans/premium-calculator?stage=lead&utmCode=39377813" target="_blank">Open Axis Max Life Portal →</a>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-label">Pre-call checklist — before every term conversation</div>
+  <div class="checklist">
+    <div class="check-item"><div class="check-box"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#E85D26" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Know the client's age, annual income, and number of dependents</div>
+    <div class="check-item"><div class="check-box"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#E85D26" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Ask if they have an existing term plan or company group cover</div>
+    <div class="check-item"><div class="check-box"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#E85D26" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Note any active home loan / large liability EMI</div>
+    <div class="check-item"><div class="check-box"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#E85D26" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Recommend cover = 15x annual income, policy term to age 60–65</div>
+    <div class="check-item"><div class="check-box"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#E85D26" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Always quote both HDFC Life and Axis Max — let client choose</div>
+    <div class="check-item"><div class="check-box"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#E85D26" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Suggest nominee and critical illness rider if client has dependents with health risks</div>
+  </div>
+
+  <div style="font-size:11px;color:var(--color-text-tertiary);text-align:center;padding-top:1rem;border-top:0.5px solid var(--color-border-tertiary)">Internal use only · FundsIndia Advisor Hub · Insurance is subject to underwriting approval. Share partner links directly with clients.</div>
+</div>
